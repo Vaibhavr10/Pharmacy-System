@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sales</title>
+    <style>
+        /* Inline CSS */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background-color: #f4f4f9; color: #333; }
+        .container { width: 90%; max-width: 1200px; margin: 20px auto; padding: 20px; background-color: #fff; border-radius: 8px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 10px; text-align: left; border-bottom: 1px solid #ccc; }
+        th { background-color: #007bff; color: #fff; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Sales List</h1>
+        <table>
+            <thead>
+                <tr>
+                    <th>Customer</th>
+                    <th>Drug</th>
+                    <th>Quantity</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for sale in sales %}
+                <tr>
+                    <td>{{ sale.customer.name }}</td>
+                    <td>{{ sale.drug.name }}</td>
+                    <td>{{ sale.quantity }}</td>
+                    <td>{{ sale.date }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <a href="{% url 'add_sale' %}">Add New Sale</a>
+    </div>
+</body>
+</html>
